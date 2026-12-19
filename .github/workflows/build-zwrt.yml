@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
+      # 按编译器内容哈希校验（避免 CI 每次重建 toolchain 时间戳变化导致 ccache 失效）
       CCACHE_COMPILERCHECK: content
       CCACHE_SLOPPINESS: file_macro,locale,time_macros
       # 限制 ccache 容量上限，避免超出 GitHub 仓库免费 10 GB 缓存总额

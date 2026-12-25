@@ -113,9 +113,11 @@ jobs:
         working-directory: zwrt
         run: |
           echo "===== 本机型关键包实际状态 ====="
-          for p in luci-app-zte-iptv zte-iptv-omcproxy zte-iptv-msd luci-theme-design \
-                   luci-app-zte-sqm npu-qos kmod-usb-core odhcp6c mdio-tools \
-                   kmod-mt7915e wpad-openssl zte-wlan-caldata; do
+          for p in luci-app-zte-iptv zte-iptv-omcproxy zte-iptv-msd \
+                   luci-i18n-base-zh-cn luci-app-package-manager default-settings-chn \
+                   kmod-mt7915e kmod-mt7916-firmware wpad-openssl zte-wlan-caldata prplmesh \
+                   zte-fttrd luci-app-zte-fttr zmesh-agent zmesh-backhaul kmod-zte-zx279201 \
+                   luci-theme-design kmod-usb-core odhcp6c; do
             grep -q "^CONFIG_PACKAGE_${p}=y" .config && echo "ON   ${p}" || echo "off  ${p}"
           done
           echo "===== 目标设备 ====="

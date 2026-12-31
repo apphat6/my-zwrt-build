@@ -55,7 +55,7 @@ jobs:
             qemu-utils re2c rsync scons squashfs-tools subversion swig texinfo time \
             uglifyjs upx-ucl unzip wget xmlto xsltproc xxd zlib1g-dev zstd
 
-      - name: Clone fxfall/ZWRT (next)
+      - name: Clone fxfall/ZWRT (master)
         id: zwrt
         run: |
           git clone --depth=1 -b next https://github.com/fxfall/ZWRT.git zwrt
